@@ -384,12 +384,14 @@ Notes:
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, allowedHosts: true },
       appType: "spa",
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
+    const distPath = fs.existsSync(path.join(process.cwd(), "dist", "index.html"))
+      ? path.join(process.cwd(), "dist")
+      : path.join(__dirname);
     const indexHtmlPath = path.join(distPath, "index.html");
     const cachedHtml = fs.existsSync(indexHtmlPath)
       ? fs.readFileSync(indexHtmlPath, "utf8")

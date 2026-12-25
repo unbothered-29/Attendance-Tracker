@@ -68,17 +68,19 @@ export function getEmailForUsername(identifier: string): string {
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(() => {
-    const saved = localStorage.getItem('attendance_app_state');
-    if (saved) {
-      try {
+    try {
+      const saved = localStorage.getItem('attendance_app_state');
+      if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.user?.photoUrl && parsed.user.photoUrl.length > 150000) {
-          parsed.user.photoUrl = '';
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.user?.photoUrl && parsed.user.photoUrl.length > 150000) {
+            parsed.user.photoUrl = '';
+          }
+          return { ...defaultState, ...parsed };
         }
-        return parsed;
-      } catch (e) {
-        console.error('Failed to parse state from localStorage', e);
       }
+    } catch (e) {
+      console.error('Failed to read/parse state from localStorage', e);
     }
     return defaultState;
   });
@@ -89,7 +91,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Sync to localStorage
   useEffect(() => {
-    localStorage.setItem('attendance_app_state', JSON.stringify(state));
+    try {
+      localStorage.setItem('attendance_app_state', JSON.stringify(state));
+    } catch (e) {
+      console.warn('Failed to save state to localStorage:', e);
+    }
   }, [state]);
 
   // Helper to remove undefined fields and handle document payload limits before sending to Firestore
