@@ -3,19 +3,148 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A web app to track subject-wise attendance using OCR timetable extraction." />
-    <meta property="og:title" content="Attendance Tracker" />
-    <meta property="og:description" content="A web app to track subject-wise attendance using OCR timetable extraction." />
+    <title>Attendance Tracker – AI Timetable &amp; College Attendance App</title>
+    <meta
+      name="description"
+      content="Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices."
+    />
+    <meta
+      name="keywords"
+      content="attendance tracker, college attendance tracker, student attendance app, AI timetable scanner, OCR timetable extraction, attendance percentage calculator, subject-wise attendance, class schedule tracker"
+    />
+    <meta name="author" content="Attendance Tracker" />
+    <meta name="application-name" content="Attendance Tracker" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#0a050f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Attendance Tracker" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Attendance Tracker" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Attendance Tracker – AI Timetable &amp; College Attendance App" />
+    <meta
+      property="og:description"
+      content="Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta
+      property="og:image:alt"
+      content="Attendance Tracker dashboard preview showing a weekly timetable grid and 88% attendance goal ring"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Attendance Tracker – AI Timetable &amp; College Attendance App" />
+    <meta
+      name="twitter:description"
+      content="Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Attendance Tracker dashboard preview showing a weekly timetable grid and 88% attendance goal ring"
+    />
+
+    <!-- Icons & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Attendance Tracker</title>
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Attendance Tracker",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript. Requires HTML5.",
+            "description": "Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices.",
+            "featureList": [
+              "AI OCR timetable scanning from photos",
+              "Review and edit extracted subjects and class slots before saving",
+              "Subject-wise attendance tracking and percentage calculation",
+              "Custom attendance goal targets",
+              "Daily class overrides, notes, and off-day tracking",
+              "Cloud sync with Google Sign-In or username and password"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does AI timetable scanning work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Upload a clear photo of your college or school timetable. Attendance Tracker reads the grid using AI OCR, detects your subjects, days, and class timings, and lets you review and edit everything before confirming your weekly schedule."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I track attendance for different subjects and set a target goal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can set your minimum attendance goal percentage (such as 75% or 85%), mark classes as present, absent, or off-day, and view subject-wise attendance progress from your dashboard."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if my daily schedule changes or a class is cancelled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can override slots for individual days, mark holidays or off-days, add extra notes, and update your recurring timetable anytime without losing previous attendance records."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my attendance data synced across devices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Sign in with Google or a username and password to keep your timetable, subjects, and attendance history saved securely in the cloud and synced across devices."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 24px; color: #e5e7eb; background: #0a050f;">
+        <h1>Attendance Tracker – AI Timetable &amp; College Attendance App</h1>
+        <p>Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices.</p>
+        <p>Please enable JavaScript to use Attendance Tracker.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

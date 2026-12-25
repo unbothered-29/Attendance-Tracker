@@ -1,7 +1,34 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
+
+function escapeAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function resolveBaseUrl(req: express.Request): string {
+  const envUrl = process.env.APP_URL?.trim().replace(/\/+$/, "");
+  if (envUrl && /^https?:\/\//i.test(envUrl)) {
+    return envUrl;
+  }
+  const forwardedProto = (req.headers["x-forwarded-proto"] as string | undefined)
+    ?.split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  const protocol = forwardedProto === "https" || forwardedProto === "http" ? forwardedProto : req.protocol;
+  const rawHost =
+    (req.headers["x-forwarded-host"] as string | undefined)?.split(",")[0]?.trim() ||
+    req.get("host") ||
+    "localhost:3000";
+  const safeHost = /^[a-zA-Z0-9.-]+(:\d+)?$/.test(rawHost) ? rawHost : "localhost:3000";
+  return `${protocol}://${safeHost}`;
+}
 
 async function startServer() {
   const app = express();
@@ -9,6 +36,37 @@ async function startServer() {
 
   // Increase payload limit for base64 images
   app.use(express.json({ limit: "50mb" }));
+
+  // Prevent API routes from being indexed by search engines
+  app.use("/api", (_req, res, next) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
+
+  // Dynamic robots.txt with absolute sitemap URL
+  app.get("/robots.txt", (req, res) => {
+    const baseUrl = resolveBaseUrl(req);
+    res.type("text/plain").send(
+      `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+    );
+  });
+
+  // Dynamic sitemap.xml with absolute canonical URL
+  app.get("/sitemap.xml", (req, res) => {
+    const baseUrl = escapeAttr(resolveBaseUrl(req));
+    const lastmod = new Date().toISOString().split("T")[0];
+    res.type("application/xml").send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        `  <url>\n` +
+        `    <loc>${baseUrl}/</loc>\n` +
+        `    <lastmod>${lastmod}</lastmod>\n` +
+        `    <changefreq>weekly</changefreq>\n` +
+        `    <priority>1.0</priority>\n` +
+        `  </url>\n` +
+        `</urlset>\n`
+    );
+  });
 
   app.post("/api/parse-timetable", async (req, res) => {
     try {
@@ -332,9 +390,33 @@ Notes:
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    const indexHtmlPath = path.join(distPath, "index.html");
+    const cachedHtml = fs.existsSync(indexHtmlPath)
+      ? fs.readFileSync(indexHtmlPath, "utf8")
+      : "";
+
+    app.use(express.static(distPath, { index: false }));
     app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+      if (!cachedHtml) {
+        return res.sendFile(indexHtmlPath);
+      }
+      const baseUrl = resolveBaseUrl(req);
+      const safeOrigin = escapeAttr(baseUrl);
+      const safePath = escapeAttr(req.path || "/");
+      const canonical = `${safeOrigin}${safePath}`;
+      const absoluteOgImage = `${safeOrigin}/og-image.jpg`;
+
+      const html = cachedHtml
+        .replace(
+          /<meta property="og:image" content="\/og-image\.jpg" \/>/,
+          `<meta property="og:url" content="${canonical}" />\n    <meta property="og:image" content="${absoluteOgImage}" />\n    <link rel="canonical" href="${canonical}" />`
+        )
+        .replace(
+          /<meta name="twitter:image" content="\/og-image\.jpg" \/>/,
+          `<meta name="twitter:image" content="${absoluteOgImage}" />`
+        );
+
+      res.type("html").send(html);
     });
   }
 

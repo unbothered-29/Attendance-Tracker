@@ -1,8 +1,51 @@
 import React, { useState } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { Button } from '../components/ui/button';
-import { ArrowRight, Sparkles, Lock, User as UserIcon, Eye, EyeOff, AlertCircle, GraduationCap, AtSign, Mail, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  Lock,
+  User as UserIcon,
+  Eye,
+  EyeOff,
+  AlertCircle,
+  GraduationCap,
+  AtSign,
+  Mail,
+  CheckCircle2,
+  Camera,
+  SlidersHorizontal,
+  Target,
+  CalendarDays,
+  Cloud,
+  ShieldCheck,
+  ChevronDown,
+  BarChart3,
+} from 'lucide-react';
 import { cn } from '../lib/utils';
+
+const FAQ_ITEMS = [
+  {
+    question: 'How does AI timetable scanning work?',
+    answer:
+      'Upload a clear photo of your college or school timetable. Attendance Tracker reads the grid using AI OCR, detects your subjects, days, and class timings, and lets you review and edit everything before confirming your weekly schedule.',
+  },
+  {
+    question: 'Can I track attendance for different subjects and set a target goal?',
+    answer:
+      'Yes. You can set your minimum attendance goal percentage (such as 75% or 85%), mark classes as present, absent, or off-day, and view subject-wise attendance progress from your dashboard.',
+  },
+  {
+    question: 'What if my daily schedule changes or a class is cancelled?',
+    answer:
+      'You can override slots for individual days, mark holidays or off-days, add extra notes, and update your recurring timetable anytime without losing previous attendance records.',
+  },
+  {
+    question: 'Is my attendance data synced across devices?',
+    answer:
+      'Yes. Sign in with Google or a username and password to keep your timetable, subjects, and attendance history saved securely in the cloud and synced across devices.',
+  },
+];
 
 export function Login() {
   const { loginWithPassword, registerWithPassword, loginWithGoogle } = useAppContext();
@@ -28,6 +71,7 @@ export function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const handleSignInSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,29 +141,51 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-[#050505] selection:bg-purple-500/30">
+    <div className="min-h-screen relative overflow-x-clip bg-[#050505] selection:bg-purple-500/30">
       {/* Background Orbs */}
-      <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full mix-blend-screen filter blur-[120px] opacity-70 animate-pulse pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full mix-blend-screen filter blur-[150px] opacity-70 pointer-events-none" />
+      <div className="absolute top-[6%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full mix-blend-screen filter blur-[120px] opacity-70 animate-pulse pointer-events-none" />
+      <div className="absolute top-[28%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full mix-blend-screen filter blur-[150px] opacity-70 pointer-events-none" />
 
-      <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-10 lg:gap-16 items-center z-10 mx-auto py-8">
+      {/* Top Navigation */}
+      <header className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 flex items-center justify-between">
+        <a href="#top" className="inline-flex items-center gap-2.5 text-white font-semibold tracking-tight">
+          <img
+            src="/favicon.svg"
+            alt="Attendance Tracker logo"
+            width={32}
+            height={32}
+            className="w-8 h-8 rounded-lg"
+          />
+          <span className="font-display text-lg">Attendance Tracker</span>
+        </a>
+        <nav aria-label="Primary" className="hidden sm:flex items-center gap-6 text-sm text-gray-400">
+          <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
+          <a href="#features" className="hover:text-white transition-colors">Features</a>
+          <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
+        </nav>
+      </header>
+
+      <main id="top" className="relative z-10">
+        {/* Hero + Auth Section */}
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-80px)] flex items-center py-10 lg:py-14">
+          <div className="w-full grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         
         {/* Left Column: Hero Copy */}
         <div className="space-y-6 sm:space-y-8 text-center lg:text-left flex flex-col items-center lg:items-start animate-in slide-in-from-bottom-8 fade-in duration-1000">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-purple-200 backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="font-medium">Attendance tracking & AI schedule intelligence</span>
+            <span className="font-medium">AI timetable scanning &amp; attendance tracking</span>
           </div>
           
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1] font-display">
-            Own your <br />
+            Smart college <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-indigo-400">
-              academic journey.
+              attendance tracker.
             </span>
           </h1>
           
           <p className="text-base sm:text-lg text-gray-400 max-w-md leading-relaxed">
-            Stay on top of your classes, track your attendance effortlessly with smart streak goals, and manage your schedule in one place.
+            Scan your timetable photo with AI OCR, track subject-wise attendance effortlessly, hit your target percentage, and sync your class schedule across devices.
           </p>
 
           <div className="hidden sm:flex items-center gap-6 pt-2 text-xs text-gray-400">
@@ -133,7 +199,7 @@ export function Login() {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-indigo-400"></div>
-              <span>Secure Authentication</span>
+              <span>Free for Students</span>
             </div>
           </div>
         </div>
@@ -512,7 +578,188 @@ export function Login() {
           </div>
         </div>
 
-      </div>
+          </div>
+        </section>
+
+        {/* How It Works Section */}
+        <section
+          id="how-it-works"
+          className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]"
+        >
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-400 mb-3">
+              How It Works
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-display text-white tracking-tight">
+              From timetable photo to tracked attendance in minutes
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <article className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-300">
+                <Camera className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white">1. Upload your timetable</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Snap or upload a photo of your weekly college or school timetable. AI OCR extracts subjects, days, and class timings automatically.
+              </p>
+            </article>
+
+            <article className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-300">
+                <SlidersHorizontal className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white">2. Review &amp; confirm</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Double-check detected subjects, teachers, and lecture hours. Adjust any slot or add lab batches before creating your schedule.
+              </p>
+            </article>
+
+            <article className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300">
+                <Target className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white">3. Track every lecture</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Mark classes present, absent, or off-day with one click and monitor your live percentage against your attendance goal.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section
+          id="features"
+          className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]"
+        >
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-400 mb-3">
+              Features
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-display text-white tracking-tight">
+              Everything students need to stay above the attendance requirement
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <BarChart3 className="w-5 h-5 text-purple-400" />
+              <h3 className="text-base font-semibold text-white">Subject-Wise Analytics</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                View attendance percentages for every subject individually so you always know which lectures need priority.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <Target className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-semibold text-white">Custom Attendance Goals</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Configure your required target percentage (75%, 80%, 85%, or any custom goal) and update it anytime from your profile.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <CalendarDays className="w-5 h-5 text-indigo-400" />
+              <h3 className="text-base font-semibold text-white">Daily Overrides &amp; Off-Days</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Handle cancelled lectures, extra classes, college holidays, and daily notes without breaking your recurring schedule.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <Sparkles className="w-5 h-5 text-purple-400" />
+              <h3 className="text-base font-semibold text-white">AI Timetable Validation</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Smart validation checks uploaded photos to confirm they are genuine class timetables before extracting subjects and timings.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <Cloud className="w-5 h-5 text-blue-400" />
+              <h3 className="text-base font-semibold text-white">Cross-Device Cloud Sync</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Keep your subjects, weekly timetable, and semester attendance records safely backed up and synchronized across devices.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.07] p-6 space-y-2.5">
+              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-semibold text-white">Flexible Sign-In</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">
+                Sign in quickly with Google or create an account with your own username and password—updatable anytime inside your profile.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section (matches FAQPage JSON-LD in index.html) */}
+        <section
+          id="faq"
+          className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]"
+        >
+          <div className="text-center mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-purple-400 mb-3">
+              FAQ
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-display text-white tracking-tight">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div
+                  key={item.question}
+                  className="rounded-2xl bg-white/[0.02] border border-white/[0.08] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-white font-medium hover:bg-white/[0.02] transition-colors"
+                  >
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      className={cn(
+                        'w-4 h-4 text-purple-400 shrink-0 transition-transform duration-200',
+                        isOpen && 'rotate-180'
+                      )}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 text-sm text-gray-400 leading-relaxed">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-white/[0.06] py-8 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <div className="flex items-center gap-2 text-gray-300">
+            <img
+              src="/favicon.svg"
+              alt="Attendance Tracker logo"
+              width={20}
+              height={20}
+              className="w-5 h-5 rounded"
+            />
+            <span className="font-medium">Attendance Tracker</span>
+            <span className="text-gray-600">— AI Timetable &amp; College Attendance App</span>
+          </div>
+          <a href="#top" className="text-purple-400 hover:text-purple-300 transition-colors">
+            Sign in / Get started &uarr;
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

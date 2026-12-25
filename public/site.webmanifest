@@ -1,0 +1,19 @@
+{
+  "name": "Attendance Tracker",
+  "short_name": "Attendance",
+  "description": "Track college attendance subject-wise with AI timetable OCR scanning. Set attendance goals, plan classes, and sync progress across devices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a050f",
+  "theme_color": "#0a050f",
+  "orientation": "portrait-primary",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
