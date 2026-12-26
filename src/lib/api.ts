@@ -1,9 +1,40 @@
+import { signInAnonymously } from "firebase/auth";
+import { auth } from "./firebase";
+
+async function getAuthToken(): Promise<string> {
+  if (typeof auth.authStateReady === "function") {
+    await auth.authStateReady();
+  }
+
+  let user = auth.currentUser;
+  if (!user) {
+    try {
+      const cred = await signInAnonymously(auth);
+      user = cred.user;
+    } catch (err: any) {
+      if (err?.code === "auth/admin-restricted-operation") {
+        throw new Error(
+          "Please sign in with Google or your username and password to use AI timetable features."
+        );
+      }
+      throw new Error("Sign-in required. Please sign in to use AI timetable features.");
+    }
+  }
+
+  return user.getIdToken();
+}
+
 export async function safeFetchApi(url: string, body: any) {
+  const token = await getAuthToken();
+
   let res: Response;
   try {
     res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(body)
     });
   } catch (err: any) {
@@ -49,6 +80,11 @@ export async function safeFetchApi(url: string, body: any) {
       errMsg = data.message;
     }
 
+    // Preserve friendly server messages for auth and rate-limit responses
+    if (res.status === 401 || res.status === 429) {
+      throw new Error(errMsg);
+    }
+
     if (
       errMsg.includes("401") ||
       errMsg.includes("UNAUTHENTICATED") ||
@@ -71,4 +107,3 @@ export async function safeFetchApi(url: string, body: any) {
 
   return data;
 }
-

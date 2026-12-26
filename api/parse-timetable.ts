@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { checkRateLimit, verifyAuth } from "./_auth";
 
 export const maxDuration = 60;
 
@@ -16,6 +17,9 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
+    const authUser = await verifyAuth(req, res);
+    if (!authUser) return;
+
     const { imageBase64, profile } = req.body || {};
     if (!imageBase64) {
       return res.status(400).json({ error: "No image provided" });
@@ -27,6 +31,9 @@ export default async function handler(req: any, res: any) {
         error: "GEMINI_API_KEY is not configured on Vercel. Please add GEMINI_API_KEY under Vercel Project Settings -> Environment Variables and redeploy." 
       });
     }
+
+    const allowed = await checkRateLimit(authUser.uid, res);
+    if (!allowed) return;
 
     const ai = new GoogleGenAI({ 
       apiKey,

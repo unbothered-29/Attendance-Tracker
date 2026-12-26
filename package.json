@@ -20,12 +20,12 @@
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "firebase": "^12.17.1",
+    "firebase-admin": "^14.7.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "tailwind-merge": "^3.6.0",
-    "tesseract.js": "^7.0.0",
     "uuid": "^14.0.1",
     "vite": "^6.2.3"
   },

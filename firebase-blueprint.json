@@ -54,6 +54,16 @@
         { "name": "date", "type": "string" },
         { "name": "note", "type": "string" }
       ]
+    },
+    "RateLimit": {
+      "collectionName": "rateLimits",
+      "properties": [
+        { "name": "scope", "type": "string" },
+        { "name": "date", "type": "string" },
+        { "name": "count", "type": "number" },
+        { "name": "uid", "type": "string" },
+        { "name": "updatedAt", "type": "timestamp" }
+      ]
     }
   },
   "securityRules": [
@@ -69,6 +79,20 @@
       "allow": {
         "read": "request.auth != null && request.auth.uid == userId",
         "write": "request.auth != null && request.auth.uid == userId"
+      }
+    },
+    {
+      "path": "rateLimits/{docId}",
+      "allow": {
+        "read": "false",
+        "write": "false"
+      }
+    },
+    {
+      "path": "{document=**}",
+      "allow": {
+        "read": "false",
+        "write": "false"
       }
     }
   ]

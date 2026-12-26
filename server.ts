@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
+import { checkRateLimit, verifyAuth } from "./api/_auth";
 
 function escapeAttr(value: string): string {
   return value
@@ -70,7 +71,10 @@ async function startServer() {
 
   app.post("/api/parse-timetable", async (req, res) => {
     try {
-      const { imageBase64, profile } = req.body;
+      const authUser = await verifyAuth(req, res);
+      if (!authUser) return;
+
+      const { imageBase64, profile } = req.body || {};
       if (!imageBase64) {
         return res.status(400).json({ error: "No image provided" });
       }
@@ -78,6 +82,9 @@ async function startServer() {
       if (!process.env.GEMINI_API_KEY) {
         return res.status(500).json({ error: "Gemini API key is not configured" });
       }
+
+      const allowed = await checkRateLimit(authUser.uid, res);
+      if (!allowed) return;
 
       const ai = new GoogleGenAI({ 
         apiKey: process.env.GEMINI_API_KEY,
@@ -251,7 +258,10 @@ Format your response strictly as JSON with this exact structure:
 
   app.post("/api/generate-timetable", async (req, res) => {
     try {
-      const { profile } = req.body;
+      const authUser = await verifyAuth(req, res);
+      if (!authUser) return;
+
+      const { profile } = req.body || {};
       if (!profile) {
         return res.status(400).json({ error: "No profile provided" });
       }
@@ -259,6 +269,9 @@ Format your response strictly as JSON with this exact structure:
       if (!process.env.GEMINI_API_KEY) {
         return res.status(500).json({ error: "Gemini API key is not configured" });
       }
+
+      const allowed = await checkRateLimit(authUser.uid, res);
+      if (!allowed) return;
 
       const ai = new GoogleGenAI({ 
         apiKey: process.env.GEMINI_API_KEY,
