@@ -579,9 +579,9 @@ export function Dashboard() {
 
                 return (
                   <div key={subject.id} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-colors shadow-sm">
-                    <div className="flex justify-between items-start mb-3">
-                      <div className="font-semibold text-gray-200">{subject.name}</div>
-                      <div className={cn("text-2xl font-display font-bold", isSafe ? "text-green-400" : "text-red-400")}>
+                    <div className="flex justify-between items-start gap-4 mb-3">
+                      <div className="font-semibold text-gray-200 min-w-0 break-words">{subject.name}</div>
+                      <div className={cn("text-2xl font-display font-bold shrink-0 tabular-nums", isSafe ? "text-green-400" : "text-red-400")}>
                         {semesterTotal > 0 ? `${overallPerc}%` : '-'}
                       </div>
                     </div>

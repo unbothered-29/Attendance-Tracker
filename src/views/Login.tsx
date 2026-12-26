@@ -172,11 +172,6 @@ export function Login() {
         
         {/* Left Column: Hero Copy */}
         <div className="space-y-6 sm:space-y-8 text-center lg:text-left flex flex-col items-center lg:items-start animate-in slide-in-from-bottom-8 fade-in duration-1000">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-purple-200 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="font-medium">AI timetable scanning &amp; attendance tracking</span>
-          </div>
-          
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1] font-display">
             Smart college <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-indigo-400">
