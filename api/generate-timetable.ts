@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { checkRateLimit, verifyAuth } from "./_auth";
+import { checkRateLimit, verifyAuth } from "./_auth.js";
 
 export const maxDuration = 60;
 

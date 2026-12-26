@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
-import { checkRateLimit, verifyAuth } from "./api/_auth";
+import { checkRateLimit, verifyAuth } from "./api/_auth.js";
 
 function escapeAttr(value: string): string {
   return value
