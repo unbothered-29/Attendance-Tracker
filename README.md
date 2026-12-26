@@ -35,6 +35,9 @@ A web application for college and school students to scan or create a weekly cla
   - Both the client and Express/Vercel handlers return and display friendly `429` messages when limits are reached.
 - **SEO & Metadata**
   - OpenGraph and Twitter share metadata, Schema.org JSON-LD (`WebApplication` and `FAQPage`), favicon, `site.webmanifest`, and dynamic `robots.txt`/`sitemap.xml` routes on the Express server.
+- **Custom 404 Page**
+  - Responsive dark purple `"This page bunked class"` 404 view for unknown paths (any pathname other than `/` or `/index.html`), without a routing library.
+  - Sets `document.title` to `Page Not Found – Attendance Tracker` and adds `<meta name="robots" content="noindex">`.
 
 ## Tech Stack
 
@@ -97,3 +100,9 @@ A web application for college and school students to scan or create a weekly cla
    - `APP_URL` (optional, e.g. `https://attendance-jess.vercel.app`)
 4. Trigger a deploy (or redeploy after adding/updating environment variables).
 5. Ensure your Vercel domain (`attendance-jess.vercel.app`) is added under **Firebase Console -> Authentication -> Settings -> Authorized domains**.
+
+### Deployment Notes
+
+- Because `package.json` sets `"type": "module"`, relative imports in server-side files (`api/parse-timetable.ts`, `api/generate-timetable.ts`, and `server.ts`) use `.js` extensions (for example, `./_auth.js`).
+- `package.json` pins `"overrides": { "jwks-rsa": "3.2.0" }` to prevent `ERR_REQUIRE_ESM` errors with `firebase-admin` in Vercel's serverless runtime.
+- Install dependencies with `npm install` (`package-lock.json` is used; `bun.lock` was removed so Vercel respects npm overrides).
