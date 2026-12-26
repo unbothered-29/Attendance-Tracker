@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { AppProvider, useAppContext } from './context/AppContext';
 import { Login } from './views/Login';
 import { Setup } from './views/Setup';
@@ -117,14 +118,61 @@ function AppContent() {
   return <Dashboard />;
 }
 
+function NotFound() {
+  useEffect(() => {
+    try {
+      document.title = 'Page Not Found – Attendance Tracker';
+      setMetaTag('name', 'robots', 'noindex');
+    } catch (e) {
+      console.warn('Could not update document metadata:', e);
+    }
+  }, []);
+
+  return (
+    <main className="relative min-h-screen bg-[#0a050f] text-gray-200 flex items-center justify-center px-4 py-12 sm:px-6 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[32rem] h-[32rem] rounded-full bg-purple-600/15 blur-3xl"
+      />
+      <section className="relative max-w-lg w-full rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-sm p-8 sm:p-10 text-center shadow-2xl shadow-purple-950/30">
+        <p className="font-display text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tight leading-none bg-gradient-to-b from-purple-300 via-purple-500 to-fuchsia-600 bg-clip-text text-transparent select-none">
+          404
+        </p>
+        <h1 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-white">
+          This page bunked class
+        </h1>
+        <p className="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed max-w-md mx-auto">
+          The page you&apos;re looking for doesn&apos;t exist or may have been moved. Don&apos;t worry — this one won&apos;t hurt your attendance.
+        </p>
+        <div className="mt-8">
+          <a
+            href="/"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white text-sm sm:text-base font-medium shadow-lg shadow-purple-600/25 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Home
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const isNotFound = pathname !== '/' && pathname !== '/index.html';
+
   return (
     <AppErrorBoundary>
-      <AppProvider>
-        <div className="min-h-screen bg-[#0a050f] text-gray-200 selection:bg-purple-500/30">
-          <AppContent />
-        </div>
-      </AppProvider>
+      {isNotFound ? (
+        <NotFound />
+      ) : (
+        <AppProvider>
+          <div className="min-h-screen bg-[#0a050f] text-gray-200 selection:bg-purple-500/30">
+            <AppContent />
+          </div>
+        </AppProvider>
+      )}
     </AppErrorBoundary>
   );
 }
